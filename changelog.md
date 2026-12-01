@@ -2,6 +2,15 @@
 
 All notable changes to Phantom Executor. Versions match `versions.txt` + GitHub Releases.
 
+## [1.4.0] - 2026-12-01
+
+### Added
+- Feature batch 2: `copy script`, `reload file`, `goto line` (Ctrl+G), `exec on attach`, `always on top`.
+- Script stats line (lines / words / chars / comment lines / font).
+- Output **filter** (substring, case-insensitive) + reworked log retention; output prefs kept.
+- `ClearLog` clears retained entries too.
+- Custom `InputDialog`.
+
 ## [1.3.0] - 2026-12-01
 
 ### Added
