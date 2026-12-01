@@ -2,6 +2,18 @@
 
 All notable changes to Phantom Executor. Versions match `versions.txt` + GitHub Releases.
 
+## [1.5.0] - 2026-12-01
+
+### Added
+- **My own API.** `PhantomExecutor.OwnApi` (own types, no QuorumAPI in public surface): own Roblox discovery,
+  own FluxusZ provisioning + auto-update, own named-pipe + workspace transport, own attach tracking, own sUNC,
+  own output, own kill; drives `Injector.exe` + `FluxusZ.dll` directly; honest unverified injection + nothing faked.
+- `PhantomExecutor.QuorumBridge`: my own API surface backed by proven-working QuorumAPI `FluxusZAPI`/`QuorumModule`.
+- Reverse engineering: actually read `FluxusZ.dll`, `Injector.exe`, `QuorumAPI.dll` (PE + strings + .NET reflection
+  + IL). Findings in `docs\REVERSE-ENGINEERING.md`. FluxusZ.dll = native x64 in-game payload, bundles full Luau,
+  no exports; Injector.exe = packed native injector driver; QuorumAPI = obfuscated .NET `FluxusZAPI`, named-pipe
+  (`WaitNamedPipe`,`pipeName`,`NamedPipeClientStream`), `InjectorArguments`, `workspace`/`autoexec`, `AutoUpdate` (no URL).
+
 ## [1.4.0] - 2026-12-01
 
 ### Added
