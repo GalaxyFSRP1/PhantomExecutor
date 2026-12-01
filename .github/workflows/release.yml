@@ -1,0 +1,48 @@
+# Automatic GitHub Releases.
+# On push to main that touches versions.txt (or exe) OR manual dispatch:
+# create release vX.Y.Z from versions.txt + attach committed PhantomExecutor.exe, mark latest.
+# Repo hosts ONLY runtime + version + docs (source not on GitHub); nothing is built here.
+name: release
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'versions.txt'
+      - 'PhantomExecutor.exe'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read version
+        id: v
+        shell: pwsh
+        run: |
+          $ver = (Get-Content versions.txt -Raw).Trim().TrimStart('v','V')
+          echo "version=$ver" >> $env:GITHUB_OUTPUT
+          echo "tag=v$ver" >> $env:GITHUB_OUTPUT
+
+      - name: Create or update release + upload exe
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ steps.v.outputs.tag }}"
+          $name = "PhantomExecutor ${{ steps.v.outputs.tag }}"
+          # notes: changelog top section if present, else tag
+          $notes = "PhantomExecutor $tag"
+          if (Test-Path changelog.md) { $notes = Get-Content changelog.md -Raw }
+          if (gh release view $tag 2>$null) {
+            gh release upload $tag PhantomExecutor.exe --clobber
+            gh release edit $tag --title $name --notes $notes --latest
+          } else {
+            gh release create $tag PhantomExecutor.exe --title $name --notes $notes --latest
+          }
