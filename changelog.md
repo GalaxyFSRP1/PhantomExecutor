@@ -2,6 +2,23 @@
 
 All notable changes to Phantom Executor. Versions match `versions.txt` + GitHub Releases.
 
+## [1.6.0] - 2026-12-01
+
+### Fixed
+- **Workspace + autoexec + Bin\F created robustly at startup** (and `workspace\scripts`), *before* pointing Quorum
+  at them. Nothing needs pre-creating. `publish.ps1` ships `workspace\scripts`; `restore-dlls.ps1` creates all.
+- **Attach hardening / "listener not found for PID ... after injection" + "no clients":** honest preflight
+  (logs not-elevated / no-RobloxPlayerBeta / missing FluxusZ.dll / missing Injector.exe) + **retry attach 3x**
+  (1.2s) for slow FluxusZ in-client listener, per-PID and global; still **only Ok if `IsAttached()` is true;
+  nothing faked**. (Root cause is usually environment; see required-dlls.txt.)
+
+### Added
+- `restore-dlls.ps1`: restore required `QuorumAPI.dll` + `Newtonsoft.Json.dll`, `Bin\F\FluxusZ.dll` +
+  `Injector.exe`, create `workspace`/`workspace\scripts`/`autoexec`, from repo + `Downloads\QuorumAPI` +
+  `QUORUM_HOME`; checklist output.
+- `required-dlls.txt`: required-files checklist + how to restore + injection requirements + the
+  "listener not found / no clients" explanation.
+
 ## [1.5.0] - 2026-12-01
 
 ### Added
